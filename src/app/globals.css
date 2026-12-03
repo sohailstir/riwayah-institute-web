@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════════════
+   RIWAYAH INSTITUTE: DESIGN TOKENS
+   Classical academic authority × modern UAE architectural luxury.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@theme {
+  /* Only the Institute's palette is available; default Tailwind colours are cleared. */
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  /* Primary: Deep Heritage Emerald & Midnight Forest */
+  --color-heritage: #0a2f24;
+  --color-heritage-soft: #134537;
+  --color-forest: #061e17;
+
+  /* Accent: Matte Champagne Gold & Soft Antique Gold */
+  --color-gold: #d4af37;
+  --color-gold-soft: #e5c76b;
+  /* Deepened gold for small text on light surfaces (WCAG AA on ivory) */
+  --color-gold-ink: #8a6a1c;
+
+  /* Canvas surfaces: Warm Alabaster / Ivory, Pure White, Parchment Tint */
+  --color-ivory: #faf9f6;
+  --color-parchment: #f3efe6;
+
+  /* Typography ink: Deep Obsidian Charcoal & Muted Slate */
+  --color-ink: #141716;
+  --color-ink-muted: #4a524f;
+
+  /* Hairline borders */
+  --color-hairline-gold: rgb(212 175 55 / 0.28);
+  --color-hairline: rgb(10 47 36 / 0.12);
+
+  /* Feedback */
+  --color-oxblood: #8e2c2c;
+
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-halo: halo 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+
+  @keyframes halo {
+    0% {
+      transform: scale(1);
+      opacity: 0.55;
+    }
+    70%,
+    100% {
+      transform: scale(1.6);
+      opacity: 0;
+    }
+  }
+}
+
+/* Font stacks reference the CSS variables set by next/font on <html>. */
+@theme inline {
+  --font-display: var(--font-cormorant), var(--font-amiri), "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-arabic: var(--font-amiri), "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif;
+}
+
+/* ═══ Base ═══════════════════════════════════════════════════════════ */
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  ::selection {
+    background-color: rgb(212 175 55 / 0.32);
+    color: var(--color-forest);
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+
+  /* Tailwind v4 resets the button cursor; restore the pointer for affordance. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"] {
+    cursor: pointer;
+  }
+
+  [lang="ar"] {
+    font-family: var(--font-arabic);
+    font-feature-settings: "kern", "liga", "calt";
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+/* ═══ Components ═════════════════════════════════════════════════════ */
+
+@layer components {
+  .container-luxe {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .container-luxe {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container-luxe {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  /* Small-caps label above headings. */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    line-height: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+  }
+
+  /* Tactile paper grain over the light canvases. */
+  .surface-ivory,
+  .surface-parchment {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.04  0 0 0 0 0.18  0 0 0 0 0.14  0 0 0 0.055 0'/></filter><rect width='100%25' height='100%25' filter='url(%23g)'/></svg>");
+  }
+
+  .surface-ivory {
+    background-color: var(--color-ivory);
+  }
+
+  .surface-parchment {
+    background-color: var(--color-parchment);
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    padding: 0.75rem 1.25rem;
+    background: var(--color-heritage);
+    color: var(--color-ivory);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    transition: top 0.3s var(--ease-luxe);
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  /* Range inputs in the Tone Lab and players. */
+  .range-gold {
+    appearance: none;
+    height: 1.25rem;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .range-gold::-webkit-slider-runnable-track {
+    height: 1px;
+    background: rgb(212 175 55 / 0.45);
+  }
+
+  .range-gold::-moz-range-track {
+    height: 1px;
+    background: rgb(212 175 55 / 0.45);
+  }
+
+  .range-gold::-webkit-slider-thumb {
+    appearance: none;
+    width: 0.875rem;
+    height: 0.875rem;
+    margin-top: -0.4375rem;
+    border-radius: 9999px;
+    background: var(--color-gold);
+    box-shadow: 0 0 0 4px rgb(212 175 55 / 0.18);
+  }
+
+  .range-gold::-moz-range-thumb {
+    width: 0.875rem;
+    height: 0.875rem;
+    border: 0;
+    border-radius: 9999px;
+    background: var(--color-gold);
+    box-shadow: 0 0 0 4px rgb(212 175 55 / 0.18);
+  }
+}
